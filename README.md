@@ -44,6 +44,7 @@ But what about deployment? How can you make sure that a code change is sent to a
 
 After “outsourcing” your sessions and serving the same codebase from all your servers, you can now create an image file from one of these servers (AWS calls this AMI - Amazon Machine Image.) Use this AMI as a “super-clone” that all your new instances are based upon. Whenever you start a new instance/clone, just do an initial deployment of your latest code and you are ready!
 
+[↑ Back to Table of Contents](#table-of-contents)
 ---
 
 ## Part 2: Database
@@ -62,6 +63,7 @@ Now the required changes are more radical than just adding more cloned servers a
 
 **Path #2** means to denormalize right from the beginning and include no more Joins in any database query. You can stay with MySQL, and use it like a NoSQL database, or you can switch to a better and easier to scale NoSQL database like MongoDB or CouchDB. Joins will now need to be done in your application code. The sooner you do this step the less code you will have to change in the future. But even if you successfully switch to the latest and greatest NoSQL database and let your app do the dataset-joins, soon your database requests will again be slower and slower. You will need to introduce a cache.
 
+[↑ Back to Table of Contents](#table-of-contents)
 ---
 
 ## Part 3: Cache
@@ -95,6 +97,7 @@ Some ideas of objects to cache:
 
 As you maybe already realized, I am a huge fan of caching. It is easy to understand, very simple to implement and the result is always breathtaking. In general, I am more a friend of Redis than Memcached, because I love the extra database-features of Redis like persistence and the built-in data structures like lists and sets. With Redis and a clever key’ing there may be a chance that you even can get completely rid of a database. But if you just need to cache, take Memcached, because it scales like a charm.
 
+[↑ Back to Table of Contents](#table-of-contents)
 ---
 
 ## Part 4: Asynchronism
@@ -127,3 +130,5 @@ If you now want to dive more into the details and actual technical design, I rec
 If you do something time-consuming, try to do it always asynchronously.
 
 The already released parts of the series [“Scalability for Dummies”](https://web.archive.org/web/20220926171507/http://www.lecloud.net/tagged/scalability) you can find here.
+
+[↑ Back to Table of Contents](#table-of-contents)
