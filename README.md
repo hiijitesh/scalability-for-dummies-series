@@ -4,17 +4,17 @@ Complete single-page study guide covering the four-part *Scalability for Dummies
 
 ## Table of Contents
 
-1. [Part 1: Clones](#part-1-clones) ([1. Clones.md](./1.%20Clones.md))
+1. [Part 1: Clones](#part-1-clones)
    - [Stateless Clones Behind a Load Balancer](#stateless-clones-behind-a-load-balancer)
    - [Centralized Session Storage](#centralized-session-storage)
    - [Deployment & Machine Images (AMI)](#deployment--machine-images-ami)
-2. [Part 2: Database](#part-2-database) ([2.Database.md](./2.Database.md))
+2. [Part 2: Database](#part-2-database)
    - [Path #1: Scale MySQL (Replication & Sharding)](#path-1-scale-mysql-replication--sharding)
    - [Path #2: Denormalize Early & NoSQL](#path-2-denormalize-early--nosql)
-3. [Part 3: Cache](#part-3-cache) ([3.  Cache.md](./3.%20%20Cache.md))
+3. [Part 3: Cache](#part-3-cache)
    - [#1 - Cached Database Queries](#1---cached-database-queries)
    - [#2 - Cached Objects](#2---cached-objects)
-4. [Part 4: Asynchronism](#part-4-asynchronism) ([4. Asynchronism.md](./4.%20Asynchronism.md))
+4. [Part 4: Asynchronism](#part-4-asynchronism)
    - [Async #1: Pre-computing & Static Content](#async-1-pre-computing--static-content)
    - [Async #2: Job Queues & Background Workers](#async-2-job-queues--background-workers)
 
