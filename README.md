@@ -22,7 +22,7 @@ Complete single-page study guide covering the four-part *Scalability for Dummies
 
 ## Part 1: Clones
 
-*Source: [1. Clones.md](./1.%20Clones.md) · [Original Archive](https://web.archive.org/web/20220530193911/https://www.lecloud.net/post/7295452622/scalability-for-dummies-part-1-clones)*
+*Source: [1. Clones.md](./doc/1.%20Clones.md) · [Original Archive](https://web.archive.org/web/20220530193911/https://www.lecloud.net/post/7295452622/scalability-for-dummies-part-1-clones)*
 
 Just recently I was asked what it would take to make a web service massively scalable. My answer was lengthy and maybe it is also for other people interesting. So I share it with you here in my blog and split it into parts to make it easier to read. New parts are released on a regular basis. Have fun and your comments are always welcomed!
 
@@ -49,7 +49,7 @@ After “outsourcing” your sessions and serving the same codebase from all you
 
 ## Part 2: Database
 
-*Source: [2.Database.md](./2.Database.md) · [Original Archive](https://web.archive.org/web/20220602114024/https://www.lecloud.net/post/7994751381/scalability-for-dummies-part-2-database)*
+*Source: [2.Database.md](./doc/2.Database.md) · [Original Archive](https://web.archive.org/web/20220602114024/https://www.lecloud.net/post/7994751381/scalability-for-dummies-part-2-database)*
 
 After following [Part 1: Clones](#part-1-clones) of this series, your servers can now horizontally scale and you can already serve thousands of concurrent requests. But somewhere down the road your application gets slower and slower and finally breaks down. The reason: your database. It’s MySQL, isn’t it?
 
@@ -68,7 +68,7 @@ Now the required changes are more radical than just adding more cloned servers a
 
 ## Part 3: Cache
 
-*Source: [3.  Cache.md](./3.%20%20Cache.md) · [Original Archive](https://web.archive.org/web/20230126233752/https://www.lecloud.net/post/9246290032/scalability-for-dummies-part-3-cache)*
+*Source: [3.  Cache.md](./doc/3.%20%20Cache.md) · [Original Archive](https://web.archive.org/web/20230126233752/https://www.lecloud.net/post/9246290032/scalability-for-dummies-part-3-cache)*
 
 After following [Part 2: Database](#part-2-database) of this series, you now have a scalable database solution. You have no fear of storing terabytes anymore and the world is looking fine. But just for you. Your users still have to suffer slow page requests when a lot of data is fetched from the database. The solution is the implementation of a cache.
 
@@ -102,7 +102,7 @@ As you maybe already realized, I am a huge fan of caching. It is easy to underst
 
 ## Part 4: Asynchronism
 
-*Source: [4. Asynchronism.md](./4.%20Asynchronism.md) · [Original Archive](https://web.archive.org/web/20220926171507/https://www.lecloud.net/post/9699762917/scalability-for-dummies-part-4-asynchronism)*
+*Source: [4. Asynchronism.md](./doc/4.%20Asynchronism.md) · [Original Archive](https://web.archive.org/web/20220926171507/https://www.lecloud.net/post/9699762917/scalability-for-dummies-part-4-asynchronism)*
 
 This 4th part of the [series](https://web.archive.org/web/20220926171507/http://www.lecloud.net/tagged/scalability) starts with a picture: please imagine that you want to buy bread at your favourite bakery.  So you go into the bakery, ask for a loaf of bread, but there is no bread there! Instead, you are asked to come back in 2 hours when your ordered bread is ready. That’s annoying, isn’t it?
 
