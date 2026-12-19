@@ -4,12 +4,19 @@ Complete single-page study guide covering the four-part *Scalability for Dummies
 
 ## Table of Contents
 
-| Part | Jump to Section | Source File |
-| --- | --- | --- |
-| Part 1: Clones | [Part 1: Clones](#part-1-clones) | [1. Clones.md](./1.%20Clones.md) |
-| Part 2: Database | [Part 2: Database](#part-2-database) | [2.Database.md](./2.Database.md) |
-| Part 3: Cache | [Part 3: Cache](#part-3-cache) | [3.  Cache.md](./3.%20%20Cache.md) |
-| Part 4: Asynchronism | [Part 4: Asynchronism](#part-4-asynchronism) | [4. Asynchronism.md](./4.%20Asynchronism.md) |
+1. [Part 1: Clones](#part-1-clones) ([1. Clones.md](./1.%20Clones.md))
+   - [Stateless Clones Behind a Load Balancer](#stateless-clones-behind-a-load-balancer)
+   - [Centralized Session Storage](#centralized-session-storage)
+   - [Deployment & Machine Images (AMI)](#deployment--machine-images-ami)
+2. [Part 2: Database](#part-2-database) ([2.Database.md](./2.Database.md))
+   - [Path #1: Scale MySQL (Replication & Sharding)](#path-1-scale-mysql-replication--sharding)
+   - [Path #2: Denormalize Early & NoSQL](#path-2-denormalize-early--nosql)
+3. [Part 3: Cache](#part-3-cache) ([3.  Cache.md](./3.%20%20Cache.md))
+   - [#1 - Cached Database Queries](#1---cached-database-queries)
+   - [#2 - Cached Objects](#2---cached-objects)
+4. [Part 4: Asynchronism](#part-4-asynchronism) ([4. Asynchronism.md](./4.%20Asynchronism.md))
+   - [Async #1: Pre-computing & Static Content](#async-1-pre-computing--static-content)
+   - [Async #2: Job Queues & Background Workers](#async-2-job-queues--background-workers)
 
 ---
 
@@ -21,13 +28,17 @@ Just recently I was asked what it would take to make a web service massively sca
 
 _The other parts of the series “[Scalability for Dummies](https://web.archive.org/web/20220530193911/https://www.lecloud.net/tagged/scalability)” you can (soon) find [here](https://web.archive.org/web/20220530193911/https://www.lecloud.net/tagged/scalability)._
 
-**Part 1 - Clones**
+### Stateless Clones Behind a Load Balancer
 
 Public servers of a scalable web service are hidden behind a load balancer.  This load balancer evenly distributes load (requests from your users) onto your group/cluster of  application servers. That means that if, for example, user Steve interacts with your service, he may be served at his first request by server 2, then with his second request by server 9 and then maybe again by server 2 on his third request.
 
 Steve should always get the same results of his request back, independent what server he  “landed on”. That leads to the first golden rule for scalability: every server contains exactly the same codebase and does not store any user-related data, like sessions or profile pictures, on local disc or memory.
 
+### Centralized Session Storage
+
 Sessions need to be stored in a centralized data store which is accessible to all your application servers. It can be an external database or an external persistent cache, like Redis. An external persistent cache will have better performance than an external database. By external I mean that the data store does not reside on the application servers. Instead, it is somewhere in or near the data center of your application servers.
+
+### Deployment & Machine Images (AMI)
 
 But what about deployment? How can you make sure that a code change is sent to all your servers without one server still serving old code? This tricky problem is fortunately already solved by the great tool Capistrano. It requires some learning, especially if you are not into Ruby on Rails, but it is definitely both the effort.
 
@@ -43,7 +54,11 @@ After following [Part 1: Clones](#part-1-clones) of this series, your servers
 
 Now the required changes are more radical than just adding more cloned servers and may even require some boldness. In the end, you can choose from 2 paths:
 
+### Path #1: Scale MySQL (Replication & Sharding)
+
 **Path #1** is to stick with MySQL and keep the “beast” running. Hire a database administrator (DBA,) tell him to do master-slave replication (read from slaves, write to master) and upgrade your master server by adding RAM, RAM and more RAM. In some months, your DBA will come up with words like “sharding”, “denormalization” and “SQL tuning” and will look worried about the necessary overtime during the next weeks. At that point every new action to keep your database running will be more expensive and time consuming than the previous one. You might have been better off if you had chosen Path #2 while your dataset was still small and easy to migrate.
+
+### Path #2: Denormalize Early & NoSQL
 
 **Path #2** means to denormalize right from the beginning and include no more Joins in any database query. You can stay with MySQL, and use it like a NoSQL database, or you can switch to a better and easier to scale NoSQL database like MongoDB or CouchDB. Joins will now need to be done in your application code. The sooner you do this step the less code you will have to change in the future. But even if you successfully switch to the latest and greatest NoSQL database and let your app do the dataset-joins, soon your database requests will again be slower and slower. You will need to introduce a cache.
 
@@ -59,12 +74,14 @@ With “cache” I always mean in-memory caches like [Memcached](https://web.ar
 
 But back to in-memory caches. A cache is a simple key-value store and it should reside as a buffering layer between your application and your data storage. Whenever your application has to read data it should at first try to retrieve the data from your cache. Only if it’s not in the cache should it then try to get the data from the main data source. Why should you do that? Because **a cache is lightning-fast**. It holds every dataset in RAM and requests are handled as fast as technically possible. For example, Redis can do several hundreds of thousands of read operations per second when being hosted on a standard server. Also writes, especially increments, are very, very fast. Try that with a database!
 
-There are 2 patterns of caching your data. An old one and a new one:  
-**  
-#1 - Cached Database Queries  
-**That’s still the most commonly used caching pattern. Whenever you do a query to your database, you store the result dataset in cache. A hashed version of your query is the cache key. The next time you run the query, you first check if it is already in the cache. The next time you run the query, you check at first the cache if there is already a result. This pattern has several issues. The main issue is the expiration. It is hard to delete a cached result when you cache a complex query (who has not?). When one piece of data changes (for example a table cell) you need to delete all cached queries who may include that table cell. You get the point?
+There are 2 patterns of caching your data. An old one and a new one:
 
-**#2 - Cached Objects**  
+### #1 - Cached Database Queries
+
+That’s still the most commonly used caching pattern. Whenever you do a query to your database, you store the result dataset in cache. A hashed version of your query is the cache key. The next time you run the query, you first check if it is already in the cache. The next time you run the query, you check at first the cache if there is already a result. This pattern has several issues. The main issue is the expiration. It is hard to delete a cached result when you cache a complex query (who has not?). When one piece of data changes (for example a table cell) you need to delete all cached queries who may include that table cell. You get the point?
+
+### #2 - Cached Objects
+
 That’s my strong recommendation and I always prefer this pattern. In general, see your data as an object like you already do in your code (classes, instances, etc.). Let your class assemble a dataset from your database and then store the complete instance of the class or the assembled dataset in the cache. Sounds theoretical, I know, but just look how you normally code. You have, for example, a class called “Product” which has a property called “data”. It is an array containing prices, texts, pictures, and customer reviews of your product. The property “data” is filled by several methods in the class doing several database requests which are hard to cache, since many things relate to each other. Now, do the following: when your class has finished the “assembling” of the data array, directly store the data array, or better yet the complete instance of the class, in the cache! This allows you to easily get rid of the object whenever something did change and makes the overall operation of your code faster and more logical.
 
 And the best part: it makes asynchronous processing possible! Just imagine an army of worker servers who assemble your objects for you! The application just consumes the latest cached object and nearly never touches the databases anymore!
@@ -88,15 +105,18 @@ This 4th part of the [series](https://web.archive.org/web/20220926171507/http:/
 
 To avoid such a “please wait a while” - situation, asynchronism needs to be done.  And what’s good for a bakery, is maybe also good for your web service or web app.
 
-In general, there are two ways / paradigms asynchronism can be done.  
-**  
-Async #1  
-**Let’s stay in the former bakery picture. The first way of async processing is the “bake the breads at night and sell them in the morning” way. No waiting time at the cash register and a happy customer.  Referring to a web app this means doing the time-consuming work in advance and serving the finished work with a low request time.
+In general, there are two ways / paradigms asynchronism can be done.
+
+### Async #1: Pre-computing & Static Content
+
+Let’s stay in the former bakery picture. The first way of async processing is the “bake the breads at night and sell them in the morning” way. No waiting time at the cash register and a happy customer.  Referring to a web app this means doing the time-consuming work in advance and serving the finished work with a low request time.
 
 Very often this paradigm is used to turn dynamic content into static content.  Pages of a website, maybe built with a massive framework or CMS, are pre-rendered and locally stored as static HTML files on every change. Often these computing tasks are done on a regular basis, maybe by a script which is called every hour by a cronjob. This pre-computing of overall general data can extremely improve websites and web apps and makes them very scalable and performant. Just imagine the scalability of your website if the script would upload these pre-rendered HTML pages to AWS S3 or Cloudfront or another Content Delivery Network! Your website would be super responsive and could handle millions of visitors per hour!  
-**  
-Async #2  
-**Back to the bakery. Unfortunately, sometimes customers has special requests like a birthday cake with “Happy Birthday, Steve!” on it. The bakery can not foresee these kind of customer wishes, so it must start the task when the customer is in the bakery and tell him to come back at the next day. Referring to a web service that means to handle tasks asynchronously.
+
+
+### Async #2: Job Queues & Background Workers
+
+Back to the bakery. Unfortunately, sometimes customers has special requests like a birthday cake with “Happy Birthday, Steve!” on it. The bakery can not foresee these kind of customer wishes, so it must start the task when the customer is in the bakery and tell him to come back at the next day. Referring to a web service that means to handle tasks asynchronously.
 
 Here is a typical workflow:
 
